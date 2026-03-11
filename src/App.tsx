@@ -398,12 +398,6 @@ export default function App() {
                     exit={{ opacity: 0, y: -20 }}
                     className="grid lg:grid-cols-2 gap-16 items-center relative"
                   >
-                    {/* Floating Side Badge */}
-                    <div className="absolute -left-12 top-1/2 -rotate-90 hidden xl:flex items-center gap-3 px-4 py-2 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-full shadow-xl z-20">
-                      <Sparkles className="w-4 h-4 text-indigo-600" />
-                      <span className="text-xs font-black uppercase tracking-widest text-gray-500">Powered by GEMINI</span>
-                    </div>
-
                     <div>
                       <div className="flex flex-wrap items-center gap-3 mb-6">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-xs font-bold uppercase tracking-widest border border-indigo-100 dark:border-indigo-800">
