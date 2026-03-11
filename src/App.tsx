@@ -221,12 +221,12 @@ export default function App() {
           { role: 'Data Scientist (AI/ML)', team: 'Engineering', location: 'San Francisco' },
           { role: 'UX Designer', team: 'Design', location: 'Remote' }
         ].map((job, i) => (
-          <div key={i} className="p-8 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 hover:border-indigo-500 transition-all flex justify-between items-center group cursor-pointer">
+          <div key={i} className="p-8 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 flex justify-between items-center group cursor-pointer">
             <div>
-              <h3 className="text-xl font-bold mb-1 group-hover:text-indigo-600 transition-colors">{job.role}</h3>
+              <h3 className="text-xl font-bold mb-1 text-indigo-600 dark:text-indigo-400">{job.role}</h3>
               <p className="text-sm text-gray-400">{job.team} • {job.location}</p>
             </div>
-            <ArrowRight className="w-5 h-5 text-gray-300 group-hover:text-indigo-600 transition-all" />
+            <ArrowRight className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
           </div>
         ))}
       </div>
@@ -488,15 +488,14 @@ export default function App() {
                       {QUESTIONS[currentQuestionIndex].options.map((option, idx) => (
                         <motion.button
                           key={idx}
-                          whileHover={{ x: 10 }}
                           whileTap={{ scale: 0.98 }}
                           onClick={() => handleAnswer(option.scores)}
-                          className="group flex items-center justify-between p-8 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 hover:border-indigo-500 dark:hover:border-indigo-500 shadow-sm hover:shadow-xl transition-all text-left"
+                          className="group flex items-center justify-between p-8 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm transition-all text-left"
                         >
-                          <span className="text-xl font-semibold group-hover:text-indigo-600 transition-colors">
+                          <span className="text-xl font-semibold text-indigo-600 dark:text-indigo-400">
                             {option.text}
                           </span>
-                          <div className="w-10 h-10 rounded-xl bg-gray-50 dark:bg-gray-800 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-all">
+                          <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center transition-all">
                             <ChevronRight className="w-5 h-5" />
                           </div>
                         </motion.button>
@@ -645,9 +644,9 @@ export default function App() {
                         </h4>
                         <div className="grid sm:grid-cols-2 gap-4 relative z-10">
                           {result.careers.map((c, i) => (
-                            <div key={i} className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors flex justify-between items-center group cursor-pointer">
-                              <span className="font-medium">{c}</span>
-                              <ExternalLink className="w-4 h-4 text-gray-500 group-hover:text-white transition-colors" />
+                            <div key={i} className="p-6 rounded-2xl bg-white/5 border border-white/10 flex justify-between items-center group cursor-pointer">
+                              <span className="font-medium text-indigo-400">{c}</span>
+                              <ExternalLink className="w-4 h-4 text-indigo-400" />
                             </div>
                           ))}
                         </div>
