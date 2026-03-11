@@ -495,7 +495,7 @@ export default function App() {
                       <div id="recent-results" className="mt-12 flex flex-col gap-6 scroll-mt-24">
                         {history.length > 0 && (
                           <div className="space-y-4">
-                            <h4 className="text-sm font-black uppercase tracking-widest text-gray-400 flex items-center gap-2">
+                            <h4 className="text-sm font-black uppercase tracking-widest text-gray-500 dark:text-gray-400 flex items-center gap-2">
                               <RotateCcw className="w-4 h-4" />
                               Recent Results
                             </h4>
@@ -514,10 +514,12 @@ export default function App() {
                                   transition={{ delay: i * 0.1 }}
                                   className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-100 dark:border-gray-800 hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors group"
                                 >
-                                  <div className={`w-6 h-6 rounded-lg bg-gradient-to-br ${h.color} flex items-center justify-center`}>
+                                  <div className={`w-6 h-6 rounded-lg bg-gradient-to-br ${h.color} flex items-center justify-center shadow-sm`}>
                                     <h.icon className="text-white w-3 h-3" />
                                   </div>
-                                  <span className="text-sm font-bold group-hover:text-indigo-600 dark:group-hover:text-indigo-400">{h.name}</span>
+                                  <span className="text-sm font-bold text-gray-700 dark:text-gray-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                                    {h.name}
+                                  </span>
                                 </motion.button>
                               ))}
                             </div>
@@ -652,7 +654,7 @@ export default function App() {
                     <div className="grid lg:grid-cols-3 gap-12 items-center">
                       <div className="lg:col-span-2">
                         <div className="flex items-center gap-4 mb-6">
-                          <div className={`px-4 py-1 rounded-full bg-gradient-to-r ${result.color} text-white text-xs font-bold uppercase tracking-widest`}>
+                          <div className={`px-4 py-1 rounded-full bg-gradient-to-r ${result.color} text-white text-xs font-bold uppercase tracking-widest shadow-lg shadow-indigo-500/20`}>
                             Assessment Complete
                           </div>
                           <span className="text-gray-400 text-sm font-medium">ID: PQ-{Math.floor(Math.random() * 10000)}</span>
