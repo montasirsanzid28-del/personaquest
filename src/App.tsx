@@ -42,13 +42,15 @@ export default function App() {
   const [view, setView] = useState<View>('app');
   const [state, setState] = useState<AppState>('welcome');
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [scores, setScores] = useState<Record<string, number>>({
-    strategist: 0,
-    creator: 0,
-    explorer: 0,
-    leader: 0,
-    analyst: 0,
-  });
+  const initialScores = useMemo(() => {
+    const s: Record<string, number> = {};
+    Object.keys(PERSONALITY_TYPES).forEach(key => {
+      s[key] = 0;
+    });
+    return s;
+  }, []);
+
+  const [scores, setScores] = useState<Record<string, number>>(initialScores);
   const [result, setResult] = useState<PersonalityType | null>(null);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [history, setHistory] = useState<PersonalityType[]>([]);
@@ -75,13 +77,7 @@ export default function App() {
   const startQuiz = () => {
     setState('quiz');
     setCurrentQuestionIndex(0);
-    setScores({
-      strategist: 0,
-      creator: 0,
-      explorer: 0,
-      leader: 0,
-      analyst: 0,
-    });
+    setScores(initialScores);
   };
 
   const handleAnswer = (answerScores: Record<string, number>) => {
@@ -441,7 +437,7 @@ export default function App() {
                     <div className="relative hidden lg:block">
                       <div className="absolute inset-0 bg-indigo-500/20 blur-[100px] rounded-full" />
                       <div className="relative grid grid-cols-2 gap-4">
-                        {Object.values(PERSONALITY_TYPES).slice(0, 4).map((type, i) => (
+                        {Object.values(PERSONALITY_TYPES).slice(0, 8).map((type, i) => (
                           <motion.div
                             key={type.id}
                             initial={{ opacity: 0, scale: 0.8 }}
