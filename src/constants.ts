@@ -16,7 +16,8 @@ import {
   BookOpen,
   Sparkles,
   Flame,
-  HandHeart
+  HandHeart,
+  Smile
 } from 'lucide-react';
 
 export interface PersonalityType {
@@ -265,6 +266,27 @@ export const PERSONALITY_TYPES: Record<string, PersonalityType> = {
     accentColor: 'pink',
     avatarUrl: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=200&h=200',
   },
+  casual: {
+    id: 'casual',
+    name: 'The Casual',
+    tagline: 'Just Vibing',
+    description: 'You aren\'t defined by labels, careers, or grand ambitions. You\'re here for the experience, the snacks, and the simple joy of existing. You\'ve mastered the art of "just being."',
+    strengths: [
+      { text: 'Low stress', icon: Smile },
+      { text: 'Living in the moment', icon: Sparkles },
+      { text: 'Radical acceptance', icon: Heart }
+    ],
+    weaknesses: [
+      { text: 'Lack of direction', icon: Compass },
+      { text: 'Chronic procrastination', icon: Zap },
+      { text: 'Easily distracted', icon: Eye }
+    ],
+    careers: ['Professional House-Sitter', 'Travel Blogger', 'Taste Tester', 'Vibe Consultant'],
+    icon: Smile,
+    color: 'from-yellow-400 to-orange-500',
+    accentColor: 'yellow',
+    avatarUrl: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=200&h=200',
+  },
 };
 
 export interface Question {
@@ -285,6 +307,8 @@ export const QUESTIONS: Question[] = [
       { text: "Exploring a new place or trying an extreme sport", scores: { explorer: 3, creator: 1 } },
       { text: "Hosting a gathering or meeting new people", scores: { leader: 2, creator: 3 } },
       { text: "Quietly reading or reflecting on deep topics", scores: { analyst: 3, strategist: 1 } },
+      { text: "Staring at a wall until Monday happens", scores: { explorer: 1, creator: 1, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -295,6 +319,8 @@ export const QUESTIONS: Question[] = [
       { text: "Dive right in and figure it out as I go", scores: { explorer: 3, creator: 2 } },
       { text: "Brainstorm wild, creative possibilities", scores: { creator: 3, analyst: 1 } },
       { text: "Organize the team and delegate roles", scores: { leader: 3, strategist: 1 } },
+      { text: "Wait until the last possible second to panic", scores: { maverick: 2, explorer: 1, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -305,6 +331,8 @@ export const QUESTIONS: Question[] = [
       { text: "Leading the conversation and making decisions", scores: { leader: 3, explorer: 1 } },
       { text: "Cracking jokes and keeping the energy high", scores: { creator: 3, explorer: 2 } },
       { text: "Providing practical, common-sense solutions", scores: { explorer: 3, leader: 1 } },
+      { text: "Wondering if I left the stove on", scores: { sage: 1, diplomat: 1, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -315,6 +343,8 @@ export const QUESTIONS: Question[] = [
       { text: "My gut feeling and intuition", scores: { creator: 3, explorer: 1 } },
       { text: "What is most efficient for my goals", scores: { leader: 3, strategist: 2 } },
       { text: "How it aligns with my personal values", scores: { creator: 2, analyst: 1 } },
+      { text: "A coin flip or a magic 8-ball", scores: { maverick: 2, explorer: 1, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -325,6 +355,8 @@ export const QUESTIONS: Question[] = [
       { text: "A creative mess of inspiration", scores: { creator: 3, analyst: 1 } },
       { text: "Filled with practical tools and gadgets", scores: { explorer: 3, analyst: 2 } },
       { text: "Functional, but I'm rarely there anyway", scores: { explorer: 2, leader: 1 } },
+      { text: "The couch, or wherever the Wi-Fi is strongest", scores: { explorer: 1, innovator: 1, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -335,6 +367,8 @@ export const QUESTIONS: Question[] = [
       { text: "Excited by the possibilities it opens up", scores: { creator: 3, analyst: 2 } },
       { text: "Wondering how it can be practically applied", scores: { explorer: 3, leader: 2 } },
       { text: "Thinking about how to scale it into a business", scores: { leader: 3, strategist: 2 } },
+      { text: "I just quit, honestly", scores: { maverick: 3, explorer: 1, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -345,6 +379,8 @@ export const QUESTIONS: Question[] = [
       { text: "In a dynamic, collaborative team", scores: { creator: 3, leader: 2 } },
       { text: "Out in the field, doing hands-on work", scores: { explorer: 3, leader: 1 } },
       { text: "Managing others to ensure the job gets done", scores: { leader: 3, strategist: 1 } },
+      { text: "Other (I'm a professional procrastinator)", scores: { creator: 1, maverick: 1, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -355,6 +391,8 @@ export const QUESTIONS: Question[] = [
       { text: "Look for an unconventional, creative solution", scores: { creator: 3, analyst: 1 } },
       { text: "Take immediate action and iterate", scores: { explorer: 3, leader: 2 } },
       { text: "Consult experts and gather all available data", scores: { analyst: 3, leader: 1 } },
+      { text: "Ask my cat for advice", scores: { sage: 1, creator: 1, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -365,6 +403,8 @@ export const QUESTIONS: Question[] = [
       { text: "Authenticity and creative spark", scores: { creator: 3, explorer: 1 } },
       { text: "Reliability and practical skills", scores: { explorer: 3, leader: 2 } },
       { text: "Ambition and leadership qualities", scores: { leader: 3, strategist: 2 } },
+      { text: "I'm just here for the free snacks", scores: { explorer: 2, caretaker: 1, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -375,6 +415,8 @@ export const QUESTIONS: Question[] = [
       { text: "The 'Free Spirit' who follows their heart", scores: { creator: 3, explorer: 2 } },
       { text: "The 'Doer' who gets things moving", scores: { explorer: 3, leader: 2 } },
       { text: "The 'Boss' who takes charge", scores: { leader: 3, strategist: 1 } },
+      { text: "Three raccoons in a trench coat", scores: { maverick: 3, innovator: 1, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -385,6 +427,8 @@ export const QUESTIONS: Question[] = [
       { text: "Concrete facts and current reality", scores: { explorer: 3, leader: 2 } },
       { text: "Strategic systems and long-term goals", scores: { strategist: 3, leader: 2 } },
       { text: "Human emotions and social dynamics", scores: { creator: 3, analyst: 1 } },
+      { text: "Other (Error 404: Motivation not found)", scores: { sage: 1, analyst: 1, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -395,6 +439,8 @@ export const QUESTIONS: Question[] = [
       { text: "I rely on my instincts and act quickly", scores: { explorer: 3, leader: 2 } },
       { text: "I try to keep everyone's spirits up", scores: { creator: 3, diplomat: 2 } },
       { text: "I take command and direct the team", scores: { leader: 3, guardian: 1 } },
+      { text: "I hide in the breakroom", scores: { maverick: 1, explorer: 1, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -405,6 +451,8 @@ export const QUESTIONS: Question[] = [
       { text: "Stay out of it and remain objective", scores: { analyst: 3, strategist: 1 } },
       { text: "Take a side based on logic and principles", scores: { guardian: 3, leader: 1 } },
       { text: "Try to distract them with something fun", scores: { creator: 3, explorer: 1 } },
+      { text: "Other (I'm just vibing, no thoughts)", scores: { sage: 2, explorer: 1, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -415,6 +463,8 @@ export const QUESTIONS: Question[] = [
       { text: "I respect it but am always looking to improve it", scores: { strategist: 3, leader: 2 } },
       { text: "I find it restrictive and prefer to forge my own path", scores: { innovator: 3, explorer: 2 } },
       { text: "I enjoy the rituals but don't feel bound by them", scores: { creator: 2, diplomat: 1 } },
+      { text: "I'll decide after my third coffee", scores: { maverick: 2, explorer: 1, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -425,6 +475,8 @@ export const QUESTIONS: Question[] = [
       { text: "Experimenting with new technology or gadgets", scores: { innovator: 3, strategist: 1 } },
       { text: "Helping others or volunteering", scores: { diplomat: 3, guardian: 1 } },
       { text: "Physical activity or travel", scores: { explorer: 3, creator: 1 } },
+      { text: "Other (Sleeping for 14 hours)", scores: { caretaker: 1, sage: 1, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -435,6 +487,8 @@ export const QUESTIONS: Question[] = [
       { text: "I adapt quickly but prefer a steady pace", scores: { strategist: 2, leader: 1 } },
       { text: "I find it stressful and prefer stability", scores: { guardian: 3, analyst: 1 } },
       { text: "I observe it to understand the deeper patterns", scores: { sage: 3, analyst: 2 } },
+      { text: "I just want to go home", scores: { caretaker: 1, guardian: 1, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -445,6 +499,8 @@ export const QUESTIONS: Question[] = [
       { text: "A world that is more peaceful and harmonious", scores: { diplomat: 3, sage: 2 } },
       { text: "A strong, stable organization or community", scores: { guardian: 3, leader: 2 } },
       { text: "A body of knowledge or wisdom for others", scores: { sage: 3, analyst: 2 } },
+      { text: "A really good meme", scores: { creator: 3, maverick: 2, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -455,6 +511,8 @@ export const QUESTIONS: Question[] = [
       { text: "Learning by doing and experimenting", scores: { innovator: 3, explorer: 2 } },
       { text: "Having a clear structure and curriculum", scores: { guardian: 2, strategist: 3 } },
       { text: "Learning through discussion and collaboration", scores: { diplomat: 3, creator: 2 } },
+      { text: "Other (I'll wait for the movie)", scores: { explorer: 1, creator: 1, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -465,6 +523,8 @@ export const QUESTIONS: Question[] = [
       { text: "Keeps the project on track and organized", scores: { guardian: 3, strategist: 2 } },
       { text: "Pushes the boundaries of what's possible", scores: { innovator: 3, explorer: 1 } },
       { text: "Provides the deep expertise and research", scores: { analyst: 3, sage: 2 } },
+      { text: "Does the absolute bare minimum", scores: { maverick: 2, explorer: 1, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -475,6 +535,8 @@ export const QUESTIONS: Question[] = [
       { text: "Making a positive impact on people's lives", scores: { diplomat: 3, caretaker: 3 } },
       { text: "Building something that lasts", scores: { guardian: 3, strategist: 2 } },
       { text: "The thrill of the new and unknown", scores: { innovator: 3, maverick: 3 } },
+      { text: "Other (My lawyer advised me not to say)", scores: { maverick: 2, analyst: 1, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -485,6 +547,8 @@ export const QUESTIONS: Question[] = [
       { text: "I question it and prefer to follow my own rules", scores: { maverick: 3, innovator: 2 } },
       { text: "I work within it to achieve my goals", scores: { strategist: 2, leader: 3 } },
       { text: "I try to humanize it and make it fair", scores: { diplomat: 3, caretaker: 2 } },
+      { text: "I am the authority (in my own head)", scores: { leader: 3, maverick: 2, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -495,6 +559,8 @@ export const QUESTIONS: Question[] = [
       { text: "Analyzes the situation to find a practical solution", scores: { analyst: 2, strategist: 3 } },
       { text: "Stands up to protect them from further harm", scores: { guardian: 3, leader: 2 } },
       { text: "Encourages them to see the bigger picture", scores: { sage: 3, creator: 1 } },
+      { text: "Other (I'm the one in distress)", scores: { caretaker: 2, creator: 1, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -505,6 +571,8 @@ export const QUESTIONS: Question[] = [
       { text: "A peaceful, nurturing sanctuary", scores: { caretaker: 3, sage: 2 } },
       { text: "A cutting-edge laboratory of ideas", scores: { innovator: 3, analyst: 2 } },
       { text: "A structured, well-organized institution", scores: { guardian: 3, strategist: 2 } },
+      { text: "A place with no pants required", scores: { creator: 2, maverick: 2, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -515,6 +583,8 @@ export const QUESTIONS: Question[] = [
       { text: "Your bold defiance of the status quo", scores: { maverick: 3, innovator: 2 } },
       { text: "Your deep wisdom and insight", scores: { sage: 3, analyst: 2 } },
       { text: "Your ability to lead and organize", scores: { leader: 3, strategist: 2 } },
+      { text: "Your legendary snack collection", scores: { explorer: 2, caretaker: 1, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
     ],
   },
   {
@@ -525,6 +595,20 @@ export const QUESTIONS: Question[] = [
       { text: "Keep it to yourself but stay true to your views", scores: { analyst: 2, sage: 2 } },
       { text: "Try to understand why others feel that way", scores: { diplomat: 3, caretaker: 2 } },
       { text: "Look for data to prove your point", scores: { strategist: 3, analyst: 3 } },
+      { text: "Other (I'm just here for the ride)", scores: { explorer: 2, sage: 1, casual: 3 } },
+      { text: "Other / I'm not sure", scores: { casual: 2 } },
+    ],
+  },
+  {
+    id: 26,
+    text: "How do you like the developer of this app (Mont)?",
+    options: [
+      { text: "Yeah he's cool ig", scores: {} },
+      { text: "Lol random guy named Mont", scores: {} },
+      { text: "I love him", scores: {} },
+      { text: "Lol ez noob kid", scores: {} },
+      { text: "My best friend", scores: {} },
+      { text: "Others", scores: {} },
     ],
   },
 ];

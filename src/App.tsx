@@ -54,6 +54,7 @@ export default function App() {
   const [result, setResult] = useState<PersonalityType | null>(null);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [history, setHistory] = useState<PersonalityType[]>([]);
+  const [devAnswer, setDevAnswer] = useState<number | null>(null);
 
   // --- Effects ---
   useEffect(() => {
@@ -80,7 +81,13 @@ export default function App() {
     setScores(initialScores);
   };
 
-  const handleAnswer = (answerScores: Record<string, number>) => {
+  const handleAnswer = (answerScores: Record<string, number>, optionIndex: number) => {
+    const isDevQuestion = QUESTIONS[currentQuestionIndex].id === 26;
+    
+    if (isDevQuestion) {
+      setDevAnswer(optionIndex);
+    }
+
     const newScores = { ...scores };
     Object.entries(answerScores).forEach(([type, score]) => {
       newScores[type] = (newScores[type] || 0) + score;
@@ -119,6 +126,7 @@ export default function App() {
     setView('app');
     setState('welcome');
     setResult(null);
+    setDevAnswer(null);
   };
 
   const shareResult = () => {
@@ -437,7 +445,7 @@ export default function App() {
                     <div className="relative hidden lg:block">
                       <div className="absolute inset-0 bg-indigo-500/20 blur-[100px] rounded-full" />
                       <div className="relative grid grid-cols-2 gap-4">
-                        {Object.values(PERSONALITY_TYPES).slice(0, 8).map((type, i) => (
+                        {Object.values(PERSONALITY_TYPES).slice(0, 10).map((type, i) => (
                           <motion.div
                             key={type.id}
                             initial={{ opacity: 0, scale: 0.8 }}
@@ -485,7 +493,7 @@ export default function App() {
                         <motion.button
                           key={idx}
                           whileTap={{ scale: 0.98 }}
-                          onClick={() => handleAnswer(option.scores)}
+                          onClick={() => handleAnswer(option.scores, idx)}
                           className="group flex items-center justify-between p-8 rounded-3xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm transition-all text-left"
                         >
                           <span className="text-xl font-semibold text-indigo-600 dark:text-indigo-400">
@@ -562,6 +570,29 @@ export default function App() {
                         <p className="text-xl text-gray-500 dark:text-gray-400 leading-relaxed max-w-2xl">
                           {result.description}
                         </p>
+
+                        {/* Developer Commentary */}
+                        {devAnswer !== null && (
+                          <motion.div 
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 0.5 }}
+                            className="mt-8 p-6 rounded-3xl bg-indigo-50 dark:bg-indigo-900/40 border border-indigo-200 dark:border-indigo-700 relative"
+                          >
+                            <div className="absolute -top-3 -left-3 w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center shadow-lg">
+                              <Sparkles className="text-white w-4 h-4" />
+                            </div>
+                            <h5 className="text-sm font-black uppercase tracking-widest text-indigo-700 dark:text-indigo-300 mb-2">Message from Mont</h5>
+                            <p className="text-lg font-bold text-gray-900 dark:text-white">
+                              {devAnswer === 0 && "i know i am cool"}
+                              {devAnswer === 1 && "random person taking my test keep crying son"}
+                              {devAnswer === 2 && "i love u too all love"}
+                              {devAnswer === 3 && "ez ez ez i am pro kid lol"}
+                              {devAnswer === 4 && "hey i know i know ez i am the best friend ever"}
+                              {devAnswer === 5 && "hey son respond already son"}
+                            </p>
+                          </motion.div>
+                        )}
                       </div>
                       
                       <div className="relative aspect-square glass rounded-[40px] p-8 flex flex-col items-center justify-center shadow-2xl">
